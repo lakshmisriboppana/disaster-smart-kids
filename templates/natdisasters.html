@@ -161,7 +161,6 @@ footer {
 </header>
 
 <section class="hero">
-    <img src="D:\CSP project\images\hero-kids.jpeg">
     <h2>What is a Natural Disaster?</h2>
     <p>
         A natural disaster is a sudden event caused by natural forces like earthquakes,
@@ -173,28 +172,28 @@ footer {
     <h2>Types of Natural Disasters</h2>
 
     <div class="card">
-        <img src="D:\CSP project\images\earthquake.jpeg">
+        <img src="{{ url_for('static', filename='images/earthquake.jpeg') }}">
         <h3>Earthquake</h3>
         <button onclick="showInfo('earthquake')">Learn More</button>
         <p id="earthquake"></p>
     </div>
 
     <div class="card">
-        <img src="D:\CSP project\images\flood.jpeg">
+        <img src="{{ url_for('static', filename='images/flood.jpeg') }}">
         <h3>Flood</h3>
         <button onclick="showInfo('flood')">Learn More</button>
         <p id="flood"></p>
     </div>
 
     <div class="card">
-        <img src="D:\CSP project\images\wildfire.jpeg">
+        <img src="{{ url_for('static', filename='images/wildfire.jpeg') }}">
         <h3>Wildfire</h3>
         <button onclick="showInfo('fire')">Learn More</button>
         <p id="fire"></p>
     </div>
 
     <div class="card">
-        <img src="D:\CSP project\images\storm.jpeg">
+        <img src="{{ url_for('static', filename='images/storm.jpeg') }}">
         <h3>Storm</h3>
         <button onclick="showInfo('storm')">Learn More</button>
         <p id="storm"></p>
@@ -205,8 +204,8 @@ footer {
 <div class="safety-section">
     <p class="safety-text">Keep an emergency kit ready and follow safety guidelines to protect yourself.</p>
     <div class="safety-images">
-        <img class="big-img" src="D:\CSP project\images\Screenshot 2026-05-05 203951.png">
-        <img class="big-img" src="D:\CSP project\images\Screenshot 2026-05-05 204043.png">
+        <img class="big-img" src="{{ url_for('static', filename='images/emergency-kit.png') }}">
+        <img class="big-img" src="{{ url_for('static', filename='images/safety-rules.png') }}">
     </div>
 </div>
 

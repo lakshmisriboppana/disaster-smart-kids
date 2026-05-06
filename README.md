@@ -46,5 +46,3 @@ Tests user understanding of disaster safety
   - Disasters
   - Quiz
   - Games
-
-No installation required.
