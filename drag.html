@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safe vs Unsafe Game</title>
+
+<style>
+body {
+    font-family: 'Comic Sans MS', cursive;
+    text-align: center;
+    background: linear-gradient(to right,#a1c4fd,#c2e9fb);
+}
+
+/* FORM */
+.form-box {
+    background: white;
+	width: 500;
+height: 500;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 15px;
+}
+
+input {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 10px;
+    border: 1px solid gray;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    background: orange;
+    color: white;
+    cursor: pointer;
+}
+
+/* GAME */
+.game {
+    display: none;
+}
+
+.items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.item {
+    width: 110px;
+    padding: 10px;
+    background: #ffeaa7;
+    border-radius: 15px;
+    cursor: grab;
+}
+
+/* RESULT COLORS */
+.correct {
+    background: #2ecc71 !important;
+    color: white;
+}
+
+.wrong {
+    background: #e74c3c !important;
+    color: white;
+}
+
+/* ZONES */
+.zone {
+    width: 200px;
+    min-height: 200px;
+    border: 3px dashed black;
+    border-radius: 20px;
+    display: inline-block;
+    margin: 20px;
+    padding: 10px;
+}
+
+.safe { background: #d4efdf; }
+.unsafe { background: #f5b7b1; }
+
+/* RESULT SCREEN */
+.result {
+    display: none;
+    background: white;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🎮 Safe vs Unsafe Game</h1>
+
+<!-- FORM -->
+<div class="form-box" id="formBox">
+    <h2>Enter Details</h2>
+    <input type="text" id="name" placeholder="Enter Name"><br>
+    <input type="number" id="age" placeholder="Enter Age"><br>
+    <button onclick="startGame()">Start Game</button>
+</div>
+
+<!-- GAME -->
+<div class="game" id="gameArea">
+
+<p>Drag or tap items into correct box 👇</p>
+
+<div class="items">
+
+<div class="item" draggable="true" data-type="safe">😌 Stay Calm</div>
+<div class="item" draggable="true" data-type="unsafe">⚡ Touch Wire</div>
+<div class="item" draggable="true" data-type="safe">🏠 Take Shelter</div>
+<div class="item" draggable="true" data-type="unsafe">🔥 Play Fire</div>
+<div class="item" draggable="true" data-type="safe">📞 Call Help</div>
+<div class="item" draggable="true" data-type="unsafe">🏃 Panic Run</div>
+<div class="item" draggable="true" data-type="safe">🧑‍🏫 Listen Adults</div>
+<div class="item" draggable="true" data-type="unsafe">🌊 Go Flood</div>
+<div class="item" draggable="true" data-type="safe">🚪 Use Exit</div>
+<div class="item" draggable="true" data-type="unsafe">🏢 Stay Unsafe</div>
+
+</div>
+
+<div>
+<div class="zone safe" data-zone="safe">SAFE</div>
+<div class="zone unsafe" data-zone="unsafe">UNSAFE</div>
+</div>
+
+</div>
+
+<!-- RESULT -->
+<div class="result" id="resultBox">
+    <h2>🎉 Game Result</h2>
+    <p id="player"></p>
+    <p id="correct"></p>
+    <p id="wrong"></p>
+</div>
+
+<script>
+let correct = 0;
+let wrong = 0;
+let total = 10;
+let done = 0;
+
+// START GAME
+function startGame(){
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+
+    if(name==="" || age===""){
+        alert("Please enter details");
+        return;
+    }
+
+    document.getElementById("formBox").style.display="none";
+    document.getElementById("gameArea").style.display="block";
+
+    window.playerName = name;
+    window.playerAge = age;
+}
+
+// DRAG
+document.querySelectorAll(".item").forEach(item=>{
+item.addEventListener("dragstart",e=>{
+e.dataTransfer.setData("type",item.dataset.type);
+});
+});
+
+// DROP
+document.querySelectorAll(".zone").forEach(zone=>{
+zone.addEventListener("dragover",e=>e.preventDefault());
+
+zone.addEventListener("drop",e=>{
+let type = e.dataTransfer.getData("type");
+let item = document.querySelector(".item[draggable='true']:not(.correct):not(.wrong)");
+
+if(!item) return;
+
+check(item,zone,type);
+});
+});
+
+// TOUCH
+let selected=null;
+
+document.querySelectorAll(".item").forEach(item=>{
+item.addEventListener("touchstart",()=>{
+selected=item;
+});
+});
+
+document.querySelectorAll(".zone").forEach(zone=>{
+zone.addEventListener("touchstart",()=>{
+if(selected){
+check(selected,zone,selected.dataset.type);
+selected=null;
+}
+});
+});
+
+// CHECK
+function check(item,zone,type){
+if(item.classList.contains("correct") || item.classList.contains("wrong")) return;
+
+if(type===zone.dataset.zone){
+item.classList.add("correct");
+correct++;
+}else{
+item.classList.add("wrong");
+wrong++;
+}
+
+done++;
+
+if(done===total){
+showResult();
+}
+}
+
+// RESULT
+function showResult(){
+document.getElementById("gameArea").style.display="none";
+document.getElementById("resultBox").style.display="block";
+
+document.getElementById("player").innerText =
+"Name: "+playerName+" | Age: "+playerAge;
+
+document.getElementById("correct").innerText =
+"✅ Correct: "+correct;
+
+document.getElementById("wrong").innerText =
+"❌ Wrong: "+wrong;
+}
+</script>
+
+</body>
+</html>

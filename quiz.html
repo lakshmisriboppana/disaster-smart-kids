@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz | Disaster Smart Kids</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========================= 
+       RESET
+    ========================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* =========================
+       BASE
+    ========================= */
+    body {
+      font-family: "Baloo 2", cursive;
+      background: linear-gradient(to bottom, #fefcff, #eefbff);
+      color: #2f3b52;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* =========================
+       HEADER
+    ========================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(90deg, #ff8db3, #7ed6ff, #8be28b);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(255, 255, 255, 0.38);
+      transform: translateY(-3px) scale(1.04);
+    }
+
+    /* =========================
+       PAGE
+    ========================= */
+    .quiz-page {
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    .quiz-hero {
+      padding: 70px 0 20px;
+      text-align: center;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: #fff3b8;
+      color: #9a6a00;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
+      margin-bottom: 12px;
+    }
+
+    .quiz-hero h1 {
+      font-size: 2.7rem;
+      color: #304b78;
+      margin-bottom: 10px;
+    }
+
+    .quiz-subtext {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      color: #4c5b74;
+    }
+
+    .quiz-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .quiz-progress-box,
+    .quiz-score-box {
+      background: #ffffff;
+      padding: 16px 20px;
+      border-radius: 20px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .quiz-progress-box {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .quiz-score-box {
+      min-width: 140px;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #304b78;
+    }
+
+    #question-counter {
+      font-weight: 700;
+      color: #304b78;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 16px;
+      background: #e8f6ff;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    #progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff9ec4, #ffd86b, #8be28b);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-card {
+      background: #ffffff;
+      border-radius: 30px;
+      padding: 30px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+      border: 5px solid #dff4ff;
+    }
+
+    .quiz-category {
+      display: inline-block;
+      background: #fff1a8;
+      color: #8c6500;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    #question-text {
+      font-size: 1.9rem;
+      color: #304b78;
+      margin-bottom: 24px;
+    }
+
+    .answer-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .answer-btn {
+      border: none;
+      border-radius: 20px;
+      padding: 18px;
+      background: #f5fbff;
+      color: #304b78;
+      font-family: "Baloo 2", cursive;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 0 rgba(126, 214, 255, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .answer-btn:hover:not(:disabled) {
+      transform: translateY(-4px);
+      background: #e8f6ff;
+    }
+
+    .answer-btn:disabled {
+      cursor: not-allowed;
+    }
+
+    .answer-btn.correct {
+      background: #d8f8c9;
+      box-shadow: 0 8px 0 rgba(91, 184, 107, 0.3);
+    }
+
+    .answer-btn.wrong {
+      background: #ffd6df;
+      box-shadow: 0 8px 0 rgba(255, 122, 89, 0.22);
+    }
+
+    .feedback-message {
+      min-height: 32px;
+      margin-top: 20px;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .correct-text {
+      color: #2e9b47;
+    }
+
+    .wrong-text {
+      color: #e05b5b;
+    }
+
+    .quiz-actions {
+      margin-top: 24px;
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      font-family: "Baloo 2", cursive;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.14);
+    }
+
+    .btn-orange {
+      background: linear-gradient(180deg, #ffb347, #ff8c42);
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #79d970, #43b86a);
+    }
+
+    .result-box {
+      margin-top: 24px;
+      background: linear-gradient(180deg, #fff8d7, #ffe7f1);
+      border-radius: 28px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 12px 22px rgba(0, 0, 0, 0.08);
+    }
+
+    .result-box h3 {
+      font-size: 1.8rem;
+      color: #304b78;
+      margin-bottom: 10px;
+    }
+
+    .result-box p {
+      font-size: 1.1rem;
+      color: #4c5b74;
+    }
+
+    .result-icon {
+      font-size: 3rem;
+      margin-bottom: 8px;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+    .site-footer {
+      background: linear-gradient(90deg, #7ed6ff, #ffb5d2, #ffe38a);
+      text-align: center;
+      padding: 22px 0;
+      color: #304b78;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: 40px;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: center;
+      }
+
+      .quiz-hero h1 {
+        font-size: 2.1rem;
+      }
+
+      .answer-buttons {
+        grid-template-columns: 1fr;
+      }
+
+      #question-text {
+        font-size: 1.5rem;
+      }
+
+      .quiz-card {
+        padding: 22px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .quiz-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">🌈 Disaster Smart Kids</a>
+
+      <nav class="navbar">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="disasters.html">Disasters</a></li>
+          <li><a href="quiz.html" class="active">Quiz</a></li>
+          <li><a href="games.html">Games</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="quiz-page">
+    <section class="quiz-hero">
+      <div class="container">
+        <span class="section-tag">🧠 Quiz Time</span>
+        <h1>Test Your Disaster Safety Knowledge!</h1>
+        <p class="quiz-subtext">
+          Answer questions about both <strong>natural disasters</strong> and
+          <strong>man-made disasters</strong>. Let’s see if you can become a Safety Star 🌟
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="quiz-wrapper">
+          <div class="quiz-top">
+            <div class="quiz-progress-box">
+              <p id="question-counter">Question 1 of 10</p>
+              <div class="progress-bar">
+                <div id="progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="quiz-score-box">
+              <p>Score: <span id="score">0</span></p>
+            </div>
+          </div>
+
+          <div class="quiz-card">
+            <div class="quiz-category" id="question-category">Natural Disaster</div>
+            <h3 id="question-text">Question will appear here</h3>
+
+            <div class="answer-buttons" id="answer-buttons"></div>
+
+            <p id="feedback-message" class="feedback-message"></p>
+
+            <div class="quiz-actions">
+              <button id="next-btn" class="btn btn-orange" disabled>Next Question</button>
+              <button id="restart-btn" class="btn btn-green hidden">Restart Quiz</button>
+            </div>
+          </div>
+
+          <div id="result-box" class="result-box hidden">
+            <div class="result-icon">🏆</div>
+            <h3>Your Quiz Result</h3>
+            <p id="final-score-text"></p>
+            <p id="final-message"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Disaster Smart Kids | Learn, Play, and Stay Safe 🌈</p>
+    </div>
+  </footer>
+
+  <script>
+    const quizQuestions = [
+      {
+        category: "Natural Disaster",
+        question: "What should you do during an earthquake?",
+        answers: [
+          { text: "Run near windows", correct: false },
+          { text: "Drop, cover, and hold on", correct: true },
+          { text: "Stand on a chair", correct: false },
+          { text: "Hide under a tree", correct: false }
+        ]
+      },
+      {
+        category: "Natural Disaster",
+        question: "If there is a flood, what is the safest thing to do?",
+        answers: [
+          { text: "Play in the water", correct: false },
+          { text: "Stay in or move to a safe higher place", correct: true },
+          { text: "Swim across the street", correct: false },
+          { text: "Touch electric poles", correct: false }
+        ]
+      },
+      {
+        category: "Natural Disaster",
+        question: "What should you do if there is a thunderstorm?",
+        answers: [
+          { text: "Stay outside with an umbrella", correct: false },
+          { text: "Take shelter indoors", correct: true },
+          { text: "Stand under a tall tree", correct: false },
+          { text: "Play in an open field", correct: false }
+        ]
+      },
+      {
+        category: "Natural Disaster",
+        question: "Which of these is a natural disaster?",
+        answers: [
+          { text: "Earthquake", correct: true },
+          { text: "Car accident", correct: false },
+          { text: "Chemical spill", correct: false },
+          { text: "Gas leak", correct: false }
+        ]
+      },
+      {
+        category: "Natural Disaster",
+        question: "What should you prepare for emergencies at home?",
+        answers: [
+          { text: "A toy box only", correct: false },
+          { text: "An emergency kit", correct: true },
+          { text: "Fireworks", correct: false },
+          { text: "Only snacks", correct: false }
+        ]
+      },
+      {
+        category: "Man-Made Disaster",
+        question: "Which of these is a man-made disaster?",
+        answers: [
+          { text: "Flood", correct: false },
+          { text: "Tornado", correct: false },
+          { text: "Factory chemical spill", correct: true },
+          { text: "Earthquake", correct: false }
+        ]
+      },
+      {
+        category: "Man-Made Disaster",
+        question: "If there is a fire in a building, what should you do?",
+        answers: [
+          { text: "Hide in a closet", correct: false },
+          { text: "Use the elevator", correct: false },
+          { text: "Leave quickly and safely using the stairs", correct: true },
+          { text: "Go back for your toys", correct: false }
+        ]
+      },
+      {
+        category: "Man-Made Disaster",
+        question: "What should you do if you smell gas in the house?",
+        answers: [
+          { text: "Turn lights on and off", correct: false },
+          { text: "Tell an adult immediately and leave the area", correct: true },
+          { text: "Light a candle", correct: false },
+          { text: "Ignore it", correct: false }
+        ]
+      },
+      {
+        category: "Man-Made Disaster",
+        question: "Why should you listen to teachers and emergency workers during a disaster?",
+        answers: [
+          { text: "Because they are trained to keep people safe", correct: true },
+          { text: "Because it is a game", correct: false },
+          { text: "Because they want homework", correct: false },
+          { text: "Because they want everyone to stay longer", correct: false }
+        ]
+      },
+      {
+        category: "Man-Made Disaster",
+        question: "What is the safest action during a school emergency drill?",
+        answers: [
+          { text: "Laugh and run around", correct: false },
+          { text: "Follow instructions calmly", correct: true },
+          { text: "Push others to go first", correct: false },
+          { text: "Hide without telling anyone", correct: false }
+        ]
+      }
+    ];
+
+    const questionCounter = document.getElementById("question-counter");
+    const progressFill = document.getElementById("progress-fill");
+    const scoreDisplay = document.getElementById("score");
+    const questionCategory = document.getElementById("question-category");
+    const questionText = document.getElementById("question-text");
+    const answerButtons = document.getElementById("answer-buttons");
+    const feedbackMessage = document.getElementById("feedback-message");
+    const nextButton = document.getElementById("next-btn");
+    const restartButton = document.getElementById("restart-btn");
+    const resultBox = document.getElementById("result-box");
+    const finalScoreText = document.getElementById("final-score-text");
+    const finalMessage = document.getElementById("final-message");
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    function startQuiz() {
+      currentQuestionIndex = 0;
+      score = 0;
+      scoreDisplay.textContent = score;
+      resultBox.classList.add("hidden");
+      restartButton.classList.add("hidden");
+      nextButton.classList.remove("hidden");
+      nextButton.disabled = true;
+      showQuestion();
+    }
+
+    function showQuestion() {
+      resetState();
+
+      const currentQuestion = quizQuestions[currentQuestionIndex];
+      const questionNumber = currentQuestionIndex + 1;
+
+      questionCounter.textContent = `Question ${questionNumber} of ${quizQuestions.length}`;
+      questionCategory.textContent = currentQuestion.category;
+      questionText.textContent = currentQuestion.question;
+
+      const progressPercent = (questionNumber / quizQuestions.length) * 100;
+      progressFill.style.width = `${progressPercent}%`;
+
+      currentQuestion.answers.forEach((answer) => {
+        const button = document.createElement("button");
+        button.textContent = answer.text;
+        button.classList.add("answer-btn");
+
+        if (answer.correct) {
+          button.dataset.correct = "true";
+        }
+
+        button.addEventListener("click", selectAnswer);
+        answerButtons.appendChild(button);
+      });
+    }
+
+    function resetState() {
+      nextButton.disabled = true;
+      feedbackMessage.textContent = "";
+      feedbackMessage.className = "feedback-message";
+
+      while (answerButtons.firstChild) {
+        answerButtons.removeChild(answerButtons.firstChild);
+      }
+    }
+
+    function selectAnswer(event) {
+      const selectedButton = event.target;
+      const isCorrect = selectedButton.dataset.correct === "true";
+
+      Array.from(answerButtons.children).forEach((button) => {
+        if (button.dataset.correct === "true") {
+          button.classList.add("correct");
+        } else {
+          button.classList.add("wrong");
+        }
+        button.disabled = true;
+      });
+
+      if (isCorrect) {
+        score++;
+        scoreDisplay.textContent = score;
+        feedbackMessage.textContent = "Correct! Great job, Safety Star! 🌟";
+        feedbackMessage.classList.add("correct-text");
+      } else {
+        feedbackMessage.textContent = "Not quite. Keep trying your best! 🙂";
+        feedbackMessage.classList.add("wrong-text");
+      }
+
+      nextButton.disabled = false;
+    }
+
+    function showResults() {
+      resultBox.classList.remove("hidden");
+      finalScoreText.textContent = `You got ${score} out of ${quizQuestions.length} correct!`;
+
+      if (score === quizQuestions.length) {
+        finalMessage.textContent = "Amazing! You are a Disaster Safety Champion! 🏅";
+      } else if (score >= 7) {
+        finalMessage.textContent = "Great work! You know a lot about staying safe. 🎉";
+      } else if (score >= 4) {
+        finalMessage.textContent = "Good try! Review the lessons and play again. 📘";
+      } else {
+        finalMessage.textContent = "Keep learning and you will get even better! 💪";
+      }
+
+      nextButton.classList.add("hidden");
+      restartButton.classList.remove("hidden");
+    }
+
+    function handleNextButton() {
+      currentQuestionIndex++;
+
+      if (currentQuestionIndex < quizQuestions.length) {
+        showQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    nextButton.addEventListener("click", handleNextButton);
+    restartButton.addEventListener("click", startQuiz);
+
+    startQuiz();
+  </script>
+</body>
+</html>

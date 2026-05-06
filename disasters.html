@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disasters Awareness</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap');
+
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+  font-family: "Baloo 2", cursive;
+  background: linear-gradient(to bottom, #aee9ff, #fff8d9);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+  background: linear-gradient(90deg, #ff8db3, #7ed6ff, #8be28b);
+  color: white;
+  padding: 25px;
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 5px;
+}
+
+header p {
+  font-size: 1.2rem;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+  padding: 50px 20px 20px;
+}
+
+.hero h2 {
+  font-size: 2rem;
+  color: #304b78;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: #4c5b74;
+}
+
+/* =========================
+   BUTTON CONTAINER
+========================= */
+
+/* Grid layout */
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  max-width: 600px;
+  margin: auto;
+}
+
+/* =========================
+   BUTTON CARD
+========================= */
+.nav-btn {
+  padding: 40px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  color: white;
+  font-size: 1.4rem;
+  font-weight: 800;
+  border: none;
+  box-shadow: 0 12px 0 rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  position: relative;
+}
+
+/* Fun emoji size */
+.nav-btn span {
+  display: block;
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+/* Natural */
+.natural {
+  background: linear-gradient(180deg, #36d1dc, #5b86e5);
+}
+
+/* Manmade */
+.manmade {
+  background: linear-gradient(180deg, #ff758c, #ff7eb3);
+}
+
+/* Hover */
+.nav-btn:hover {
+  transform: translateY(-8px) scale(1.05);
+}
+
+/* =========================
+   FLOATING DECORATIONS
+========================= */
+.floating {
+  position: absolute;
+  font-size: 2rem;
+  animation: floaty 4s ease-in-out infinite;
+}
+
+.f1 { top: 100px; left: 10%; }
+.f2 { top: 150px; right: 12%; animation-delay: 1s; }
+.f3 { bottom: 120px; left: 15%; animation-delay: 2s; }
+.f4 { bottom: 100px; right: 15%; animation-delay: 1.5s; }
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  margin-top: 50px;
+  background: linear-gradient(90deg, #7ed6ff, #ffb5d2, #ffe38a);
+  padding: 15px;
+  font-weight: 700;
+  color: #304b78;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+@keyframes floaty {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .button-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.site-header {
+  position: sticky;
+  padding: 10px, 20px;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(90deg, #ff8db3, #7ed6ff, #8be28b);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.nav-links li {
+  list-style: none;
+}
+
+.nav-links a {
+  background: rgba(255, 255, 255, 0.22);
+  text-decoration: none;
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: rgba(255, 255, 255, 0.38);
+  transform: translateY(-3px) scale(1.04);
+}
+
+.hero {
+  padding: 60px 0 30px;
+}
+
+.hero h1 {
+  font-size: 2.6rem;
+  color: #304b78;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: #4c5b74;
+}
+
+body {
+  margin: 0;
+  font-family: "Baloo 2", cursive;
+  background: linear-gradient(to bottom, #aee9ff, #fff8d9);
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+</style>
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">🌈 Disaster Smart Kids</a>
+
+      <nav class="navbar">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="disasters.html">Disasters</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="games.html">Games</a></li>
+        </ul>
+      </nav>
+    </div>
+</header>
+
+<!-- Floating emojis -->
+<div class="floating f1">🌪️</div>
+<div class="floating f2">🔥</div>
+<div class="floating f3">🌊</div>
+<div class="floating f4">🌍</div>
+
+<section class="hero">
+    <div class="container">
+        <h1>🌍 Disasters Awareness</h1>
+        <p>Learn how to stay safe during disasters</p>
+    </div>
+</section>
+
+<section class="hero">
+    <h2>Select a Category</h2>
+    <p>Choose the type of disasters you want to explore</p>
+</section>
+
+<div class="container">
+
+    <div class="button-grid">
+
+        <!-- Natural -->
+        <button class="nav-btn natural" onclick="goToPage('natdisasters.html')">
+            <span>🌱</span>
+            Natural Disasters
+        </button>
+
+        <!-- Manmade -->
+        <button class="nav-btn manmade" onclick="goToPage('manmade.html')">
+            <span>🏭</span>
+            Manmade Disasters
+        </button>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Disasters Awareness Project</p>
+</footer>
+
+<script>
+function goToPage(page) {
+    window.location.href = page;
+}
+</script>
+
+</body>
+</html>

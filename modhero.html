@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rescue Mission Game</title>
+
+<style>
+body {
+    font-family: 'Comic Sans MS';
+    text-align: center;
+    background: linear-gradient(to right,#ffecd2,#fcb69f);
+    margin: 0;
+}
+
+/* ✨ GENERAL BOX */
+.box {
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 25px;
+    width: 90%;
+    max-width: 700px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* 🌈 FORM BOX (MAIN CHANGE HERE) */
+#formBox {
+    background: linear-gradient(135deg,#ffeaa7,#fab1a0);
+    padding: 40px;
+    max-width: 500px;
+}
+
+/* INPUT FIELDS */
+#formBox input {
+    width: 80%;
+    padding: 12px;
+    margin: 10px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+}
+
+/* BUTTON */
+#formBox button {
+    padding: 12px 25px;
+    border-radius: 20px;
+    background: #ff7675;
+    color: white;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#formBox button:hover {
+    transform: scale(1.05);
+}
+
+/* GAME ELEMENTS */
+.hero {
+    font-size: 70px;
+    transition: 0.3s;
+}
+
+.scene {
+    font-size: 20px;
+    margin: 15px;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    width: 160px;
+    margin: 10px;
+    padding: 12px;
+    border-radius: 15px;
+    background: #74b9ff;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.1);
+}
+
+.correct { background: #2ecc71 !important; }
+.wrong { background: #e74c3c !important; }
+
+.hidden { display:none; }
+
+button {
+    padding: 10px;
+    border-radius: 10px;
+    background: orange;
+    color: white;
+    border: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🚑 Rescue Mission Game</h1>
+
+<!-- FORM -->
+<div class="box" id="formBox">
+<input id="name" placeholder="Name"><br>
+<input id="age" type="number" placeholder="Age"><br>
+<button onclick="startGame()">Start Mission</button>
+</div>
+
+<!-- GAME -->
+<div class="box hidden" id="gameBox">
+<div class="hero" id="hero">🧸</div>
+
+<h2 id="level"></h2>
+<h3 id="type"></h3>
+
+<div class="scene" id="scene"></div>
+<div class="cards" id="cards"></div>
+</div>
+
+<!-- LEVEL RESULT -->
+<div class="box hidden" id="levelBox">
+<h2 id="levelMsg"></h2>
+<p id="levelScore"></p>
+<button onclick="nextLevel()">Next Mission ➡️</button>
+</div>
+
+<!-- FINAL -->
+<div class="box hidden" id="finalBox">
+<h2>🏆 Mission Complete</h2>
+<p id="player"></p>
+<p id="score"></p>
+<button onclick="location.reload()">Play Again 🔄</button>
+</div>
+
+<script>
+
+// LEVEL NAMES
+const levelNames = [
+"🌿 Natural Disasters",
+"🏭 Man-Made Disasters",
+"🧠 Mixed Situations"
+];
+
+// QUESTIONS
+const levels = [
+
+[ // LEVEL 1
+{q:"🌍 What should you do during an earthquake?",o:[
+"Stand near a window",
+"Hide under a strong table",
+"Run around the room"
+],a:1},
+
+{q:"🌊 What is the safest place during a flood?",o:[
+"A low area near water",
+"A higher place like upstairs",
+"Inside the water"
+],a:1},
+
+{q:"🌪 What should you do during a cyclone?",o:[
+"Go outside to watch",
+"Stay inside safely",
+"Climb a tree"
+],a:1},
+
+{q:"🔥 What should you do if a wildfire is near your area?",o:[
+"Go closer to see",
+"Move to a safe place away",
+"Play near it"
+],a:1},
+
+{q:"🌋 What happens during a volcanic eruption?",o:[
+"Hot lava comes out",
+"Snow falls",
+"Rain stops"
+],a:0}
+],
+
+[ // LEVEL 2
+{q:"🔥 What should you do if there is a fire in a building?",o:[
+"Use the lift",
+"Use the stairs and exit quickly",
+"Hide in a room"
+],a:1},
+
+{q:"🏭 What should you do if you smell gas leakage?",o:[
+"Switch on the light",
+"Move away and inform an adult",
+"Stay inside quietly"
+],a:1},
+
+{q:"🚗 What should you do when you see a road accident?",o:[
+"Ignore it",
+"Call for help or inform an adult",
+"Run into the road"
+],a:1},
+
+{q:"⚡ What should you do if you see a broken electric wire?",o:[
+"Touch it carefully",
+"Stay far away from it",
+"Step over it"
+],a:1},
+
+{q:"🏢 What should you do near a damaged building?",o:[
+"Go inside to check",
+"Stay away from it",
+"Play near it"
+],a:1}
+],
+
+[ // LEVEL 3
+{q:"🌊 Flood water is rising quickly. What should you do?",o:[
+"Stay in the water",
+"Move to a higher safe place",
+"Sit near the door"
+],a:1},
+
+{q:"🔥 There is heavy smoke in a room. What should you do?",o:[
+"Stay inside",
+"Leave the room quickly",
+"Close your eyes and sit"
+],a:1},
+
+{q:"🌍 After an earthquake, what should you avoid?",o:[
+"Open spaces",
+"Damaged buildings",
+"Safe places"
+],a:1},
+
+{q:"🌪 A storm warning is given. What should you do?",o:[
+"Go outside and watch",
+"Stay inside safely",
+"Climb onto the roof"
+],a:1},
+
+{q:"⚡ You see a fallen electric pole. What should you do?",o:[
+"Touch it",
+"Stay far away and inform an adult",
+"Walk over it"
+],a:1}
+]
+
+];
+
+let level=0,qIndex=0,score=0;
+
+// START
+function startGame(){
+let name=document.getElementById("name").value;
+let age=document.getElementById("age").value;
+
+if(name===""||age===""){alert("Enter details");return;}
+
+window.player=name;
+window.age=age;
+
+document.getElementById("formBox").classList.add("hidden");
+document.getElementById("gameBox").classList.remove("hidden");
+
+loadQ();
+}
+
+// LOAD QUESTION
+function loadQ(){
+let q=levels[level][qIndex];
+
+document.getElementById("level").innerText="Mission "+(level+1);
+document.getElementById("type").innerText=levelNames[level];
+document.getElementById("scene").innerText=q.q;
+
+let html="";
+q.o.forEach((opt,i)=>{
+html+=`<div class="card" onclick="check(${i},this)">${opt}</div>`;
+});
+document.getElementById("cards").innerHTML=html;
+}
+
+// CHECK
+function check(ans,card){
+let q=levels[level][qIndex];
+let hero=document.getElementById("hero");
+
+if(ans===q.a){
+card.classList.add("correct");
+card.innerHTML += " ✅";
+score++;
+hero.style.transform="translateX(40px)";
+}else{
+card.classList.add("wrong");
+card.innerHTML += " ❌";
+hero.style.transform="translateX(-40px)";
+}
+
+setTimeout(()=>{ hero.style.transform="translateX(0)"; },300);
+
+document.querySelectorAll(".card").forEach(c=>c.onclick=null);
+
+setTimeout(()=>{
+qIndex++;
+if(qIndex<levels[level].length){
+loadQ();
+}else{
+showLevel();
+}
+},900);
+}
+
+// LEVEL RESULT
+function showLevel(){
+document.getElementById("gameBox").classList.add("hidden");
+document.getElementById("levelBox").classList.remove("hidden");
+
+document.getElementById("levelMsg").innerText="Mission Completed!";
+document.getElementById("levelScore").innerText="Score so far: "+score;
+}
+
+// NEXT LEVEL
+function nextLevel(){
+level++;
+qIndex=0;
+
+document.getElementById("levelBox").classList.add("hidden");
+
+if(level<3){
+document.getElementById("gameBox").classList.remove("hidden");
+loadQ();
+}else{
+showFinal();
+}
+}
+
+// FINAL
+function showFinal(){
+document.getElementById("finalBox").classList.remove("hidden");
+
+document.getElementById("player").innerText=
+player+" (Age "+age+")";
+
+document.getElementById("score").innerText="Final Score: "+score;
+}
+</script>
+
+</body>
+</html>
